@@ -1,0 +1,19 @@
+name: Ranger les images
+on:
+  push:
+    paths: ['*.zip']
+permissions:
+  contents: write
+jobs:
+  ranger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p p
+          for z in *.zip; do unzip -o -q "$z" -d p; git rm -q "$z"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add p
+          git commit -m "Images des produits"
+          git push
